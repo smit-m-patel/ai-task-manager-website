@@ -1,0 +1,113 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-node: '18'
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      # Lint check - Node.js Express Backend
+      - name: Run Backend Lint
+        run: |
+          # Failsafe syntax check
+          node --check src/server.js
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Python Lint Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+
+      # Lint check - Python worker
+      - name: Run Python Worker Lint
+        run: |
+          # stop the build if there are Python syntax errors or undefined names
+          flake8 worker/worker.py --count --select=E9,F63,F7,F82 --show-source --statistics
+
+  build-and-push:
+    needs: lint
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Build and push Backend Container
+      - name: Build and Push Backend Image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: backend.Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-backend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-backend:${{ github.sha }}
+
+      # Build and push Worker Container
+      - name: Build and Push Worker Image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./worker
+          file: ./worker/Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-worker:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-worker:${{ github.sha }}
+
+      # Build and push Frontend Container
+      - name: Build and Push Frontend Image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: frontend.Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-frontend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-frontend:${{ github.sha }}
+
+      # GitOps Step: Automatically update image tags in manifests
+      - name: Update Kubernetes Manifest Tags
+        run: |
+          # Replace placeholder images in YAML configurations with built tags
+          sed -i "s|image: orchestrator-backend:latest|image: ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-backend:${{ github.sha }}|g" k8s/backend.yaml
+          sed -i "s|image: orchestrator-worker:latest|image: ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-worker:${{ github.sha }}|g" k8s/worker.yaml
+          sed -i "s|image: orchestrator-frontend:latest|image: ${{ secrets.DOCKERHUB_USERNAME }}/orchestrator-frontend:${{ github.sha }}|g" k8s/frontend.yaml
+
+      - name: Commit and Push Manifest Changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add k8s/
+          git commit -m "chore(gitops): update container image tags to ${{ github.sha }} [skip ci]"
+          git push

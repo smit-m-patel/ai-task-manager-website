@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>System Logs | AI Task Manager</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "status-success": "#10B981",
+                "status-warning": "#F59E0B",
+                "status-error": "#EF4444",
+                "status-pending": "#6366F1",
+                "primary": "#4F46E5",
+                "primary-hover": "#4338CA",
+                "primary-container": "#EEF2F6",
+                "primary-container-dark": "#1E293B",
+                "surface": "#F8FAFC",
+                "surface-dark": "#0B0F19",
+                "card-light": "#FFFFFF",
+                "card-dark": "#131B2E",
+                "on-surface": "#0F172A",
+                "on-surface-dark": "#F1F5F9",
+                "border-light": "#E2E8F0",
+                "border-dark": "#1E293B"
+              },
+              "fontFamily": {
+                "sans": ["Inter", "sans-serif"],
+                "outfit": ["Outfit", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .terminal-bg {
+            background-color: #070B15;
+        }
+    </style>
+</head>
+<body class="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-surface-dark min-h-screen transition-colors duration-300 flex font-sans">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-[260px] bg-slate-900 dark:bg-slate-950 flex flex-col p-5 z-50 text-slate-300 border-r border-slate-800">
+        <div class="mb-8 px-2 flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <span class="material-symbols-outlined text-white text-xl">hub</span>
+            </div>
+            <div>
+                <h1 class="font-outfit font-bold text-white tracking-wide text-lg">AI Task Manager</h1>
+                <p class="font-mono text-[10px] text-slate-500 tracking-wider uppercase">v1.2.4-stable</p>
+            </div>
+        </div>
+        <nav class="flex-grow space-y-1.5">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/tasks">
+                <span class="material-symbols-outlined">list_alt</span>
+                <span>Tasks</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 transition duration-200 font-medium" href="/logs">
+                <span class="material-symbols-outlined">terminal</span>
+                <span>Logs</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-slate-800 pt-4">
+            <a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 rounded-xl font-medium" href="#" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ml-[260px] flex-grow min-h-screen flex flex-col">
+        <!-- Top Navigation -->
+        <header class="h-16 bg-white/70 dark:bg-slate-900/70 border-b border-border-light dark:border-border-dark flex items-center justify-between px-8 sticky top-0 z-40 glass-panel">
+            <h2 class="font-outfit font-bold text-xl text-slate-800 dark:text-slate-100">System Logs</h2>
+            <div class="flex items-center gap-3">
+                <button class="px-4 py-2 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-850 rounded-xl text-xs font-semibold transition text-slate-700 dark:text-slate-300" onclick="clearLogs()">Clear Console</button>
+                <button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-sm" id="scrollBtn" onclick="toggleAutoScroll()">Auto Scroll: ON</button>
+                <button onclick="toggleTheme()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition text-slate-500 dark:text-slate-400" title="Toggle Theme">
+                    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+                    <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 p-8 flex flex-col overflow-hidden">
+            <div class="max-w-6xl w-full mx-auto flex-1 flex flex-col fade-in">
+                <div class="bg-white dark:bg-card-dark border border-border-light dark:border-border-dark rounded-2xl overflow-hidden flex flex-col flex-1 shadow-sm">
+                    <!-- Log Header -->
+                    <div class="px-6 py-4 border-b border-border-light dark:border-border-dark flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/20">
+                        <h3 class="font-outfit font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-indigo-500 text-lg">terminal</span>
+                            Live Manager Pipeline Stream
+                        </h3>
+                        <div class="flex items-center gap-2">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span class="font-mono text-xs font-semibold text-emerald-500 tracking-wider">STREAMING ACTIVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Log Viewer Terminal -->
+                    <div id="logViewer" class="terminal-bg flex-1 overflow-y-auto p-6 font-mono text-xs text-slate-300 space-y-1.5 shadow-inner">
+                        <div class="py-0.5 text-indigo-400">[SYSTEM] Initialization completed. Running task manager daemon v1.2.4-stable.</div>
+                        <div class="py-0.5 text-indigo-400">[SYSTEM] Node backend listening on port 3000.</div>
+                        <div class="py-0.5 text-emerald-400">[SYSTEM] [SUCCESS] All dashboard interfaces hooked up.</div>
+                        <div class="py-0.5 text-amber-400">[SYSTEM] [WARNING] Local database/queue fallback modes active. Ready to simulate tasks.</div>
+                    </div>
+
+                    <!-- Log Controls/Filter -->
+                    <div class="px-6 py-4 border-t border-border-light dark:border-border-dark bg-slate-50/50 dark:bg-slate-900/20 flex gap-4">
+                        <div class="relative flex-1">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                            <input class="w-full bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2 font-sans text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none dark:text-slate-200 placeholder-slate-400" id="logFilter" placeholder="Filter console logs..." type="text"/>
+                        </div>
+                        <button class="px-5 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition text-sm font-medium shadow-sm" onclick="applyLogFilter()">Apply Filter</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        let autoScroll = true;
+        const logViewer = document.getElementById('logViewer');
+        const scrollBtn = document.getElementById('scrollBtn');
+        let loggedTaskIds = new Set();
+        let loadedLogs = [];
+
+        function addLog(type, message) {
+            const line = document.createElement('div');
+            line.className = 'py-0.5 border-b border-slate-900/30 last:border-0';
+            
+            let colorClass = 'text-slate-300';
+            if (type === 'error' || message.includes('[ERROR]')) colorClass = 'text-rose-400';
+            else if (type === 'success' || message.includes('[SUCCESS]')) colorClass = 'text-emerald-400';
+            else if (type === 'warning' || message.includes('[WARNING]')) colorClass = 'text-amber-400';
+            else if (type === 'system' || message.includes('[SYSTEM]')) colorClass = 'text-indigo-400';
+            
+            line.className += ` ${colorClass}`;
+            line.textContent = message;
+            
+            loadedLogs.push({ element: line, text: message.toLowerCase() });
+            logViewer.appendChild(line);
+
+            if (autoScroll) {
+                logViewer.scrollTop = logViewer.scrollHeight;
+            }
+        }
+
+        function clearLogs() {
+            logViewer.innerHTML = `<div class="py-0.5 text-indigo-400">[SYSTEM] Console log stream cleared by admin.</div>`;
+            loadedLogs = [];
+        }
+
+        function toggleAutoScroll() {
+            autoScroll = !autoScroll;
+            if (autoScroll) {
+                scrollBtn.textContent = 'Auto Scroll: ON';
+                scrollBtn.className = 'px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-sm';
+                logViewer.scrollTop = logViewer.scrollHeight;
+            } else {
+                scrollBtn.textContent = 'Auto Scroll: OFF';
+                scrollBtn.className = 'px-4 py-2 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 rounded-xl text-xs font-semibold transition';
+            }
+        }
+
+        function applyLogFilter() {
+            const filterVal = document.getElementById('logFilter').value.toLowerCase();
+            loadedLogs.forEach(item => {
+                if (item.text.includes(filterVal)) {
+                    item.element.classList.remove('hidden');
+                } else {
+                    item.element.classList.add('hidden');
+                }
+            });
+        }
+
+        // Live refresh logic: Retrieve active tasks and render their logs in the system log stream
+        async function fetchLiveTaskLogs() {
+            try {
+                const response = await fetch('/api/tasks');
+                const data = await response.json();
+                if (data.success && data.data) {
+                    // Loop through tasks from oldest to newest to log in order
+                    const tasks = data.data.reverse();
+                    tasks.forEach(task => {
+                        if (task.logs && task.logs.length > 0) {
+                            task.logs.forEach(logLine => {
+                                // Create a unique identifier for each log line to prevent duplication
+                                const uniqueId = `${task.id || task._id}-${logLine}`;
+                                if (!loggedTaskIds.has(uniqueId)) {
+                                    loggedTaskIds.add(uniqueId);
+                                    
+                                    // Parse time
+                                    const timestamp = new Date(task.updatedAt || task.createdAt).toLocaleTimeString();
+                                    const logPrefix = `[${task.id || 'TASK'}] [${timestamp}]`;
+                                    
+                                    if (logLine.includes('[SUCCESS]') || logLine.includes('successful')) {
+                                        addLog('success', `${logPrefix} ${logLine}`);
+                                    } else if (logLine.includes('[ERROR]') || logLine.includes('failed')) {
+                                        addLog('error', `${logPrefix} ${logLine}`);
+                                    } else if (logLine.includes('[WARNING]')) {
+                                        addLog('warning', `${logPrefix} ${logLine}`);
+                                    } else {
+                                        addLog('info', `${logPrefix} ${logLine}`);
+                                    }
+                                }
+                            });
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to query tasks logs:', error);
+            }
+        }
+
+        document.getElementById('logFilter').addEventListener('input', applyLogFilter);
+
+        // Periodically poll tasks to query real worker actions
+        fetchLiveTaskLogs();
+        setInterval(fetchLiveTaskLogs, 3000);
+
+        function logout() {
+            fetch('/api/auth/logout', { method: 'POST' }).then(() => {
+                localStorage.removeItem('jwt_token');
+                window.location.href = '/login';
+            });
+        }
+    </script>
+</body>
+</html>

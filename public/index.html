@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Task Manager - Home</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "status-success": "#07972B",
+                      "secondary-fixed": "#d5e3fc",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#57657a",
+                      "on-primary-fixed": "#001b3c",
+                      "secondary-fixed-dim": "#b9c7df",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#82fc82",
+                      "surface-variant": "#e0e3e5",
+                      "surface-tint": "#365f99",
+                      "on-tertiary-fixed": "#002204",
+                      "status-error": "#DC2626",
+                      "inverse-surface": "#2d3133",
+                      "outline": "#737781",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c3c6d1",
+                      "status-pending": "#6366F1",
+                      "surface-bright": "#f8f9fb",
+                      "primary": "#002b58",
+                      "primary-container": "#0f417a",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f8f9fb",
+                      "surface-card": "#FFFFFF",
+                      "surface-container-low": "#f2f4f6",
+                      "status-warning": "#F59E0B",
+                      "on-tertiary-fixed-variant": "#005313",
+                      "surface-container": "#eceef0",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#3a485b",
+                      "primary-fixed": "#d5e3ff",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#184780",
+                      "background": "#f8f9fb",
+                      "on-surface": "#191c1e",
+                      "tertiary": "#003408",
+                      "secondary-container": "#d5e3fc",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-container": "#004d11",
+                      "border-subtle": "#E2E8F0",
+                      "secondary": "#515f74",
+                      "primary-fixed-dim": "#a8c8ff",
+                      "surface-container-high": "#e6e8ea",
+                      "on-primary-container": "#87afee",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed": "#0d1c2e",
+                      "on-surface-variant": "#434750",
+                      "surface-dim": "#d8dadc",
+                      "inverse-primary": "#a8c8ff",
+                      "on-background": "#191c1e",
+                      "tertiary-fixed-dim": "#66df69",
+                      "on-tertiary-container": "#4bc553"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "sidebar-width": "260px",
+                      "container-max": "1440px",
+                      "gutter": "24px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "code-block": ["JetBrains Mono"],
+                      "label-md": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "code-block": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hero-gradient { background: linear-gradient(135deg, #002b58 0%, #0f417a 100%); }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-surface border-b border-outline-variant backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white">hub</span>
+                </div>
+                <h1 class="font-headline-md text-primary">AI Task Manager</h1>
+            </div>
+            <div class="flex gap-4">
+                <a href="/login" class="px-4 py-2 text-primary hover:bg-surface-container rounded-lg transition-colors">Login</a>
+                <a href="/register" class="px-4 py-2 border border-primary/30 text-primary hover:bg-primary/5 rounded-lg transition-colors">Register</a>
+                <a href="/dashboard" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-container transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="font-headline-lg text-5xl mb-4">Enterprise AI Task Processing</h2>
+            <p class="font-body-lg text-lg opacity-90 mb-8 max-w-2xl mx-auto">
+                AI Task Manager provides a production-ready platform for managing high-throughput AI workloads with real-time monitoring and enterprise-grade reliability.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <a href="/dashboard" class="px-8 py-3 bg-white text-primary rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                    Get Started
+                </a>
+                <a href="#features" class="px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white/10 transition-all">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="font-headline-md text-3xl text-center mb-16">Core Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-surface-card border border-border-subtle rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">dashboard</span>
+                    </div>
+                    <h4 class="font-headline-sm mb-2">Real-time Dashboard</h4>
+                    <p class="text-on-surface-variant">Monitor system health, task progress, and performance metrics in real-time with an intuitive enterprise interface.</p>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">list_alt</span>
+                    </div>
+                    <h4 class="font-headline-sm mb-2">Task Orchestration</h4>
+                    <p class="text-on-surface-variant">Create, manage, and orchestrate complex AI tasks across distributed infrastructure with full visibility and control.</p>
+                </div>
+                <div class="bg-surface-card border border-border-subtle rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-2xl">terminal</span>
+                    </div>
+                    <h4 class="font-headline-sm mb-2">Advanced Logging</h4>
+                    <p class="text-on-surface-variant">Comprehensive task logs with search capabilities, streaming analytics, and detailed execution traces for debugging.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 border-t border-primary-container">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h5 class="font-headline-sm mb-4">AI Task Manager</h5>
+                    <p class="text-sm opacity-75">Production-ready AI task processing platform.</p>
+                </div>
+                <div>
+                    <h5 class="font-label-md mb-4">Product</h5>
+                    <ul class="space-y-2 text-sm opacity-75">
+                        <li><a href="#" class="hover:opacity-100">Dashboard</a></li>
+                        <li><a href="#" class="hover:opacity-100">Monitoring</a></li>
+                        <li><a href="#" class="hover:opacity-100">Documentation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-label-md mb-4">Company</h5>
+                    <ul class="space-y-2 text-sm opacity-75">
+                        <li><a href="#" class="hover:opacity-100">About</a></li>
+                        <li><a href="#" class="hover:opacity-100">Blog</a></li>
+                        <li><a href="#" class="hover:opacity-100">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-label-md mb-4">Legal</h5>
+                    <ul class="space-y-2 text-sm opacity-75">
+                        <li><a href="#" class="hover:opacity-100">Privacy</a></li>
+                        <li><a href="#" class="hover:opacity-100">Terms</a></li>
+                        <li><a href="#" class="hover:opacity-100">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-primary-container pt-8 text-center text-sm opacity-75">
+                <p>&copy; 2026 AI Task Manager. All rights reserved. v1.2.4-stable</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

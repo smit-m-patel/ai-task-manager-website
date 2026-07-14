@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Task Manager - Documentation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-64 bg-blue-900 text-white flex flex-col shadow-lg">
+        <div class="p-6 border-b border-blue-800">
+            <h1 class="text-2xl font-bold">AI Task Manager</h1>
+            <p class="text-xs text-blue-300 mt-1">v1.2.5-enterprise</p>
+        </div>
+        <nav class="flex-grow p-4 space-y-1 overflow-y-auto">
+            <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="/tasks" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">task_alt</span>
+                <span class="font-medium">Task Orchestration</span>
+            </a>
+            <a href="/monitoring" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">monitor_heart</span>
+                <span class="font-medium">Monitoring</span>
+            </a>
+            <a href="/settings" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-blue-800 space-y-1">
+            <a href="/profile" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition text-sm">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span>Developer Profile</span>
+            </a>
+            <a href="/docs" class="flex items-center gap-3 px-4 py-3 bg-blue-700 rounded-lg text-white text-sm">
+                <span class="material-symbols-outlined">description</span>
+                <span>Documentation</span>
+            </a>
+            <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-red-700 rounded-lg transition text-sm">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ml-64">
+        <!-- Top Bar -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+            <div class="flex items-center justify-between h-16 px-8">
+                <h2 class="text-2xl font-bold text-slate-900">Documentation</h2>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main docs -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg border border-slate-200 p-8">
+                        <h3 class="text-2xl font-bold mb-6">Getting Started with AI Task Manager</h3>
+                        
+                        <div class="prose prose-sm max-w-none">
+                            <h4 class="font-bold mt-6 mb-3">📋 Overview</h4>
+                            <p class="text-slate-600 mb-4">AI Task Manager is a professional-grade task orchestration platform designed for high-throughput distributed computing environments. Deploy, monitor, and manage complex AI workflows at scale.</p>
+
+                            <h4 class="font-bold mt-6 mb-3">🚀 Quick Start</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-slate-600 mb-4">
+                                <li>Log in with your credentials</li>
+                                <li>Navigate to Dashboard to view system status</li>
+                                <li>Create your first task in Task Orchestration</li>
+                                <li>Monitor execution in real-time</li>
+                                <li>View detailed logs and analytics</li>
+                            </ol>
+
+                            <h4 class="font-bold mt-6 mb-3">📊 Dashboard Features</h4>
+                            <ul class="list-disc list-inside space-y-2 text-slate-600 mb-4">
+                                <li><strong>System Health:</strong> Real-time monitoring of all nodes</li>
+                                <li><strong>Statistics:</strong> Total tasks, success rate, queue depth</li>
+                                <li><strong>Recent Activity:</strong> Latest task executions</li>
+                                <li><strong>Cluster Load:</strong> CPU and memory visualization</li>
+                            </ul>
+
+                            <h4 class="font-bold mt-6 mb-3">⚙️ API Endpoints</h4>
+                            <div class="bg-slate-50 p-4 rounded-lg mb-4 font-mono text-xs space-y-2">
+                                <p><span class="text-blue-600">GET</span> /api/tasks - Retrieve all tasks</p>
+                                <p><span class="text-blue-600">POST</span> /api/tasks - Create new task</p>
+                                <p><span class="text-green-600">PUT</span> /api/tasks/:id - Update task status</p>
+                                <p><span class="text-red-600">DELETE</span> /api/tasks/:id - Delete task</p>
+                            </div>
+
+                            <h4 class="font-bold mt-6 mb-3">🔐 Authentication</h4>
+                            <p class="text-slate-600 mb-4">All API requests require valid authentication credentials. Use your API key in the Authorization header:</p>
+                            <div class="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-xs mb-4">
+Authorization: Bearer YOUR_API_KEY
+                            </div>
+
+                            <h4 class="font-bold mt-6 mb-3">📚 Available Resources</h4>
+                            <ul class="list-disc list-inside space-y-2 text-slate-600">
+                                <li>API Reference Documentation</li>
+                                <li>Code Examples and Tutorials</li>
+                                <li>Deployment Guides</li>
+                                <li>Troubleshooting Guide</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div>
+                    <div class="bg-white rounded-lg border border-slate-200 p-6 sticky top-24">
+                        <h4 class="font-bold mb-4">Documentation Index</h4>
+                        <nav class="space-y-2">
+                            <a href="#" class="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-sm">
+                                <span class="material-symbols-outlined">play_arrow</span>
+                                <span>Quick Start</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm">
+                                <span class="material-symbols-outlined">article</span>
+                                <span>API Reference</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm">
+                                <span class="material-symbols-outlined">code</span>
+                                <span>Code Examples</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm">
+                                <span class="material-symbols-outlined">deployment</span>
+                                <span>Deployment</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm">
+                                <span class="material-symbols-outlined">help</span>
+                                <span>Troubleshooting</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium text-sm">
+                                <span class="material-symbols-outlined">contact_support</span>
+                                <span>Support</span>
+                            </a>
+                        </nav>
+
+                        <hr class="my-6">
+
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-bold text-sm mb-2">Latest Version</p>
+                            <p class="text-sm text-slate-600">v1.2.5-enterprise</p>
+                            <p class="text-xs text-slate-500 mt-2">Released: July 13, 2026</p>
+                        </div>
+
+                        <div class="bg-green-50 p-4 rounded-lg mt-4">
+                            <p class="font-bold text-sm mb-2">Support</p>
+                            <p class="text-xs text-slate-600">Email: support@aitaskmanager.ai</p>
+                            <p class="text-xs text-slate-600">Chat: Available 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 border-t border-slate-200 mt-12 py-6 px-8 text-center text-sm text-slate-600">
+            <p>© 2024 AI Task Manager. Professional Enterprise Tier. <a href="#" class="text-blue-600 hover:underline">Terms</a> • <a href="#" class="text-blue-600 hover:underline">Privacy</a></p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        checkAuth();
+
+        function logout() {
+            fetch('/api/auth/logout', { method: 'POST' })
+                .then(() => window.location.href = '/login');
+        }
+    </script>
+</body>
+</html>

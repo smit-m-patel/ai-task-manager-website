@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: orchestrator-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - orchestrator-network
+
+  redis:
+    image: redis:7.0-alpine
+    container_name: orchestrator-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - orchestrator-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    container_name: orchestrator-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/orchestrator
+      - REDIS_URI=redis://redis:6379
+      - JWT_SECRET=super-secret-key-123-production-ready
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - orchestrator-network
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: orchestrator-worker
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/orchestrator
+      - REDIS_URI=redis://redis:6379
+      - QUEUE_NAME=tasks_queue
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - orchestrator-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    container_name: orchestrator-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - orchestrator-network
+
+volumes:
+  mongo-data:
+  redis-data:
+
+networks:
+  orchestrator-network:
+    driver: bridge

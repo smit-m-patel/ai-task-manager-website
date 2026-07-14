@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Task Manager - Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "status-success": "#10B981",
+                "status-warning": "#F59E0B",
+                "status-error": "#EF4444",
+                "status-pending": "#6366F1",
+                "primary": "#4F46E5",
+                "primary-hover": "#4338CA",
+                "primary-container": "#EEF2F6",
+                "primary-container-dark": "#1E293B",
+                "surface": "#F8FAFC",
+                "surface-dark": "#0B0F19",
+                "card-light": "#FFFFFF",
+                "card-dark": "#131B2E",
+                "on-surface": "#0F172A",
+                "on-surface-dark": "#F1F5F9",
+                "border-light": "#E2E8F0",
+                "border-dark": "#1E293B"
+              },
+              "fontFamily": {
+                "sans": ["Inter", "sans-serif"],
+                "outfit": ["Outfit", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-surface-dark min-h-screen transition-colors duration-300 flex font-sans">
+    
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-[260px] bg-slate-900 dark:bg-slate-950 flex flex-col p-5 z-50 text-slate-300 border-r border-slate-800">
+        <div class="mb-8 px-2 flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <span class="material-symbols-outlined text-white text-xl">hub</span>
+            </div>
+            <div>
+                <h1 class="font-outfit font-bold text-white tracking-wide text-lg">AI Task Manager</h1>
+                <p class="font-mono text-[10px] text-slate-500 tracking-wider uppercase">v1.2.4-stable</p>
+            </div>
+        </div>
+        <nav class="flex-grow space-y-1.5">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/tasks">
+                <span class="material-symbols-outlined">list_alt</span>
+                <span>Tasks</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 transition duration-200 font-medium" href="/settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-slate-800 pt-4">
+            <a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 rounded-xl font-medium" href="#" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="ml-[260px] flex-grow min-h-screen flex flex-col">
+        <!-- Top Navigation -->
+        <header class="h-16 bg-white/70 dark:bg-slate-900/70 border-b border-border-light dark:border-border-dark flex items-center justify-between px-8 sticky top-0 z-40 glass-panel">
+            <div class="flex items-center gap-2">
+                <h2 class="font-outfit font-bold text-xl text-slate-800 dark:text-slate-100">System Configuration</h2>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Theme toggle header shortcut -->
+                <button onclick="toggleTheme()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition text-slate-500 dark:text-slate-400" title="Toggle Theme">
+                    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+                    <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+                <div class="flex items-center gap-3">
+                    <div id="header-avatar" class="h-9 w-9 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white shadow-sm font-outfit uppercase">
+                        A
+                    </div>
+                    <span id="header-username" class="font-medium text-slate-700 dark:text-slate-300 text-sm">Admin User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-grow p-8 max-w-7xl w-full mx-auto">
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- Inner Navigation Left Panel -->
+                <aside class="w-full lg:w-[280px] shrink-0">
+                    <div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-2xl p-4 sticky top-24 shadow-sm">
+                        <p class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-3 mb-3">Settings Navigation</p>
+                        <nav class="space-y-1" id="settings-tabs">
+                            <button onclick="switchTab('account')" data-tab="account" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-indigo-600 dark:text-indigo-400 bg-indigo-500/5 border-l-4 border-indigo-600 dark:border-indigo-400">
+                                <span class="material-symbols-outlined text-indigo-500">person</span>
+                                <span>Account Info</span>
+                            </button>
+                            <button onclick="switchTab('security')" data-tab="security" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500 transition-colors">security</span>
+                                <span>Security</span>
+                            </button>
+                            <button onclick="switchTab('notifications')" data-tab="notifications" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500 transition-colors">notifications</span>
+                                <span>Notifications</span>
+                            </button>
+                            <button onclick="switchTab('preferences')" data-tab="preferences" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500 transition-colors">palette</span>
+                                <span>System Settings</span>
+                            </button>
+
+                            <div class="h-px bg-slate-200 dark:bg-slate-800 my-2"></div>
+                            <button onclick="switchTab('danger')" data-tab="danger" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20">
+                                <span class="material-symbols-outlined text-red-500 group-hover:text-red-600">warning</span>
+                                <span>Danger Zone</span>
+                            </button>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Active Content Display -->
+                <div class="flex-grow max-w-4xl">
+                    
+                    <!-- TAB 1: Account Settings -->
+                    <div id="panel-account" class="fade-in bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-3xl p-6 lg:p-8 shadow-sm">
+                        <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-border-light dark:border-border-dark">
+                            <div class="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span class="material-symbols-outlined">person</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-outfit font-bold">Account Settings</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Manage your profile and display details.</p>
+                            </div>
+                        </div>
+
+                        <!-- Profile Avatar Section -->
+                        <div class="mb-8 flex flex-col sm:flex-row items-center gap-5 bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-border-light dark:border-border-dark">
+                            <div class="relative group">
+                                <div id="avatar-preview" class="h-20 w-20 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white text-3xl font-outfit shadow-md uppercase">
+                                    A
+                                </div>
+                                <div class="absolute -bottom-2 -right-2 bg-indigo-600 text-white p-1.5 rounded-xl cursor-pointer hover:bg-indigo-700 shadow-lg border border-white dark:border-slate-800 flex items-center justify-center" onclick="openAvatarSelector()">
+                                    <span class="material-symbols-outlined text-sm">edit</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="font-outfit font-bold text-sm">Avatar Profile Icon</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Choose a pre-defined layout gradient below.</p>
+                                <div class="flex items-center gap-2" id="avatar-options">
+                                    <button onclick="setAvatarGradient('from-indigo-500 to-purple-500')" class="h-6 w-6 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900 focus:outline-none"></button>
+                                    <button onclick="setAvatarGradient('from-emerald-400 to-teal-600')" class="h-6 w-6 rounded-lg bg-gradient-to-tr from-emerald-400 to-teal-600 focus:outline-none"></button>
+                                    <button onclick="setAvatarGradient('from-amber-400 to-orange-600')" class="h-6 w-6 rounded-lg bg-gradient-to-tr from-amber-400 to-orange-600 focus:outline-none"></button>
+                                    <button onclick="setAvatarGradient('from-pink-500 to-rose-500')" class="h-6 w-6 rounded-lg bg-gradient-to-tr from-pink-500 to-rose-500 focus:outline-none"></button>
+                                    <button onclick="setAvatarGradient('from-blue-600 to-cyan-500')" class="h-6 w-6 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-500 focus:outline-none"></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Full Name</label>
+                                <input class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="fullName" placeholder="Enter your full name" type="text" value="Admin User"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Email Address</label>
+                                <input class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="email" placeholder="your.email@example.com" type="email" value="admin@aitaskmanager.ai"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Job Title</label>
+                                <input class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="jobTitle" placeholder="e.g., System Administrator" type="text" value="System Administrator"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Department</label>
+                                <input class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="department" placeholder="e.g., Engineering" type="text" value="Engineering"/>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-4 border-t border-border-light dark:border-border-dark">
+                            <button class="bg-indigo-600 text-white px-6 py-2.5 rounded-xl hover:bg-indigo-700 hover:scale-[1.01] active:scale-[0.99] transition duration-150 flex items-center gap-2 shadow-sm font-medium" onclick="saveSettings()">
+                                <span class="material-symbols-outlined text-sm">save</span>
+                                <span>Save Changes</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Security Settings -->
+                    <div id="panel-security" class="fade-in bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-3xl p-6 lg:p-8 shadow-sm hidden">
+                        <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-border-light dark:border-border-dark">
+                            <div class="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span class="material-symbols-outlined">security</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-outfit font-bold">Security & Password</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Update password and view account strength status.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5 max-w-xl">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Current Password</label>
+                                <div class="relative">
+                                    <input class="w-full px-4 py-2.5 pr-10 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="currentPassword" placeholder="••••••••" type="password"/>
+                                    <button type="button" onclick="togglePasswordVisibility('currentPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                        <span class="material-symbols-outlined text-lg">visibility</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 font-medium">New Password</label>
+                                <div class="relative">
+                                    <input class="w-full px-4 py-2.5 pr-10 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="newPassword" oninput="checkPasswordStrength(this.value)" placeholder="Enter new password" type="password"/>
+                                    <button type="button" onclick="togglePasswordVisibility('newPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                        <span class="material-symbols-outlined text-lg">visibility</span>
+                                    </button>
+                                </div>
+                                <!-- Password Strength Indicator -->
+                                <div class="mt-2.5">
+                                    <div class="flex items-center justify-between text-xs mb-1">
+                                        <span class="text-slate-500 dark:text-slate-400 font-medium">Password strength:</span>
+                                        <span id="strength-label" class="font-bold text-slate-400">Not Entered</span>
+                                    </div>
+                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="strength-bar" class="h-full w-0 bg-slate-300 transition-all duration-300"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Confirm New Password</label>
+                                <div class="relative">
+                                    <input class="w-full px-4 py-2.5 pr-10 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200 transition" id="confirmPassword" placeholder="Confirm new password" type="password"/>
+                                    <button type="button" onclick="togglePasswordVisibility('confirmPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                        <span class="material-symbols-outlined text-lg">visibility</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-6 mt-6 border-t border-border-light dark:border-border-dark">
+                            <button class="bg-indigo-600 text-white px-6 py-2.5 rounded-xl hover:bg-indigo-700 hover:scale-[1.01] active:scale-[0.99] transition duration-150 flex items-center gap-2 shadow-sm font-medium" onclick="changePassword()">
+                                <span class="material-symbols-outlined text-sm">lock</span>
+                                <span>Change Password</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: Notifications Preferences -->
+                    <div id="panel-notifications" class="fade-in bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-3xl p-6 lg:p-8 shadow-sm hidden">
+                        <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-border-light dark:border-border-dark">
+                            <div class="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span class="material-symbols-outlined">notifications</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-outfit font-bold">Notifications</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Control alert routing and update triggers.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 rounded-2xl border border-border-light dark:border-border-dark">
+                                <div class="pr-4">
+                                    <p class="font-outfit font-bold text-sm text-slate-800 dark:text-slate-200">Email Notifications</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Receive email alerts for core task execution status and major alerts.</p>
+                                </div>
+                                <button id="notify-email" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-indigo-600" onclick="toggleSwitch(this)">
+                                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 rounded-2xl border border-border-light dark:border-border-dark">
+                                <div class="pr-4">
+                                    <p class="font-outfit font-bold text-sm text-slate-800 dark:text-slate-200">Desktop Notifications</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Show floating browser warnings on process completion or state alterations.</p>
+                                </div>
+                                <button id="notify-desktop" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-indigo-600" onclick="toggleSwitch(this)">
+                                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 rounded-2xl border border-border-light dark:border-border-dark">
+                                <div class="pr-4">
+                                    <p class="font-outfit font-bold text-sm text-slate-800 dark:text-slate-200">System Error Alerts</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Immediately alert administrators on system crash, API rate limits or processing failures.</p>
+                                </div>
+                                <button id="notify-errors" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-indigo-600" onclick="toggleSwitch(this)">
+                                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/20 rounded-2xl border border-border-light dark:border-border-dark">
+                                <div class="pr-4">
+                                    <p class="font-outfit font-bold text-sm text-slate-800 dark:text-slate-200">Daily Summary digests</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Compile and dispatch a summarized report of system processing logs daily.</p>
+                                </div>
+                                <button id="notify-summary" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-200 dark:bg-slate-700" onclick="toggleSwitch(this)">
+                                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: System Preferences -->
+                    <div id="panel-preferences" class="fade-in bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-3xl p-6 lg:p-8 shadow-sm hidden">
+                        <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-border-light dark:border-border-dark">
+                            <div class="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <span class="material-symbols-outlined">palette</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-outfit font-bold">System Preferences</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Adjust the interface styling, language and regional configurations.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2.5">Application Theme</label>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <button onclick="setThemeMode('light')" id="theme-btn-light" class="border-2 border-indigo-600 bg-white text-slate-800 p-4 rounded-2xl text-left flex flex-col justify-between h-24 hover:scale-[1.01] transition shadow-sm">
+                                        <span class="material-symbols-outlined text-indigo-600">light_mode</span>
+                                        <span class="font-outfit font-bold text-xs">Light Theme</span>
+                                    </button>
+                                    <button onclick="setThemeMode('dark')" id="theme-btn-dark" class="border-2 border-transparent bg-slate-900 text-slate-100 p-4 rounded-2xl text-left flex flex-col justify-between h-24 hover:scale-[1.01] transition">
+                                        <span class="material-symbols-outlined text-slate-400">dark_mode</span>
+                                        <span class="font-outfit font-bold text-xs">Dark Theme</span>
+                                    </button>
+                                    <button onclick="setThemeMode('system')" id="theme-btn-system" class="border-2 border-transparent bg-slate-100 dark:bg-slate-850 p-4 rounded-2xl text-left flex flex-col justify-between h-24 hover:scale-[1.01] transition">
+                                        <span class="material-symbols-outlined text-slate-400 font-variation-settings: 'FILL' 0">desktop_windows</span>
+                                        <span class="font-outfit font-bold text-xs text-slate-500 dark:text-slate-400">System Auto</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Display Language</label>
+                                    <select class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200" id="pref-language">
+                                        <option value="en">English (US)</option>
+                                        <option value="es">Español</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="zh">Chinese (Simplified)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Dashboard Refresh Interval</label>
+                                    <select class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200" id="pref-refresh">
+                                        <option value="5">5 seconds</option>
+                                        <option value="10">10 seconds</option>
+                                        <option value="30">30 seconds</option>
+                                        <option value="60">1 minute</option>
+                                        <option value="300">5 minutes</option>
+                                    </select>
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Timezone</label>
+                                    <select class="w-full px-4 py-2.5 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm dark:text-slate-200" id="pref-timezone">
+                                        <option value="UTC">Coordinated Universal Time (UTC)</option>
+                                        <option value="EST">US Eastern Time (EST/EDT)</option>
+                                        <option value="PST">US Pacific Time (PST/PDT)</option>
+                                        <option value="GMT">Greenwich Mean Time (GMT/BST)</option>
+                                        <option value="JST">Japan Standard Time (JST)</option>
+                                        <option value="IST">India Standard Time (IST)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-6 mt-6 border-t border-border-light dark:border-border-dark">
+                            <button class="bg-indigo-600 text-white px-6 py-2.5 rounded-xl hover:bg-indigo-700 hover:scale-[1.01] active:scale-[0.99] transition duration-150 flex items-center gap-2 shadow-sm font-medium" onclick="savePreferences()">
+                                <span class="material-symbols-outlined text-sm">save</span>
+                                <span>Save Preferences</span>
+                            </button>
+                        </div>
+                                <!-- Tabs AI, API Keys, and Audit Logs Removed -->                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 8: Danger Zone -->
+                    <div id="panel-danger" class="fade-in bg-card-light dark:bg-card-dark border border-red-500/30 rounded-3xl p-6 lg:p-8 shadow-sm hidden">
+                        <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-red-500/20">
+                            <div class="h-10 w-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-500">
+                                <span class="material-symbols-outlined font-variation-settings: 'FILL' 1">warning</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-outfit font-bold text-red-500">Danger Zone</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Irreversible actions that modify or delete account infrastructure.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-red-500/5 rounded-2xl border border-red-500/10 gap-4">
+                                <div>
+                                    <p class="font-outfit font-bold text-sm text-red-650 dark:text-red-400">Reset System Settings</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Reverts user profile and preferences to standard default values.</p>
+                                </div>
+                                <button class="border border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-500/10 px-5 py-2 rounded-xl text-xs font-semibold transition" onclick="resetSettings()">
+                                    Reset to Defaults
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-red-500/5 rounded-2xl border border-red-500/10 gap-4">
+                                <div>
+                                    <p class="font-outfit font-bold text-sm text-red-650 dark:text-red-400">Delete Administrator Account</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Permanently terminates access, logs, keys, and session properties.</p>
+                                </div>
+                                <button class="bg-red-650 hover:bg-red-700 text-white px-5 py-2 rounded-xl text-xs font-semibold transition" onclick="deleteAccount()">
+                                    Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: Generate API Key -->
+    <div id="modal-key-generate" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeCreateKeyModal()"></div>
+        <div class="bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark rounded-2xl p-6 shadow-xl w-full max-w-md relative z-10 mx-4 fade-in">
+            <h4 class="font-outfit font-bold text-lg mb-2">Generate New API Key</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Provide configuration details for the new access key.</p>
+            
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Key Name</label>
+                    <input type="text" id="modal-key-name" class="w-full px-4 py-2 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 text-sm dark:text-slate-200" placeholder="e.g., custom_worker_node_1"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Permission Scope</label>
+                    <select id="modal-key-scope" class="w-full px-4 py-2 border border-border-light dark:border-border-dark bg-white dark:bg-slate-950 rounded-xl focus:ring-2 focus:ring-indigo-500 text-sm dark:text-slate-200">
+                        <option value="Full Access">Full Access (Read/Write)</option>
+                        <option value="Read Only">Read Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Generated Display Section (Initially hidden) -->
+            <div id="generated-key-container" class="hidden mb-6 p-3 bg-indigo-500/5 border border-indigo-500/25 rounded-xl">
+                <p class="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-1.5">Your Generated Secret Key</p>
+                <div class="flex items-center justify-between gap-2">
+                    <code id="generated-key-text" class="text-xs font-mono select-all truncate text-slate-800 dark:text-slate-200">sk_orch_...</code>
+                    <button class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 hover:bg-indigo-700 transition" onclick="copyGeneratedKey()">
+                        <span class="material-symbols-outlined text-xs">content_copy</span>
+                        <span>Copy</span>
+                    </button>
+                </div>
+                <p class="text-[10px] text-amber-500 font-medium mt-2">Make sure to copy it now. You won't be able to see it again.</p>
+            </div>
+
+            <div class="flex justify-end gap-3" id="modal-actions-wrapper">
+                <button class="border border-border-light dark:border-border-dark px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition" onclick="closeCreateKeyModal()">
+                    Cancel
+                </button>
+                <button class="bg-indigo-600 text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition" onclick="generateKeySubmit()">
+                    Generate Key
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Check authentication and load options
+        document.addEventListener('DOMContentLoaded', () => {
+            initAuditTime();
+            loadThemeSetting();
+            fetchBackendUserProfile();
+        });
+
+        // Initialize relative/current dates on audit log entries
+        function initAuditTime() {
+            const pad = (num) => String(num).padStart(2, '0');
+            const now = new Date();
+            const format = (d) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+            
+            const time1 = new Date(now.getTime() - 2 * 60 * 1000); // 2 minutes ago
+            const time2 = new Date(now.getTime() - 25 * 60 * 1000); // 25 minutes ago
+            const time3 = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000); // 2 days ago
+
+            const audit1 = document.getElementById('audit-time-1');
+            const audit2 = document.getElementById('audit-time-2');
+            const audit3 = document.getElementById('audit-time-3');
+            if (audit1) audit1.textContent = format(time1);
+            if (audit2) audit2.textContent = format(time2);
+            if (audit3) audit3.textContent = format(time3);
+        }
+
+        // Tab Switching Engine
+        function switchTab(tabId) {
+            // Hide all panels
+            const panels = ['account', 'security', 'notifications', 'preferences', 'ai', 'apikeys', 'logs', 'danger'];
+            panels.forEach(p => {
+                const el = document.getElementById(`panel-${p}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            // Show target panel
+            const activePanel = document.getElementById(`panel-${tabId}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+
+            // Update tab button styles
+            const tabButtons = document.querySelectorAll('#settings-tabs button');
+            tabButtons.forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabId;
+                if (isTarget) {
+                    btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-indigo-600 dark:text-indigo-400 bg-indigo-500/5 border-l-4 border-indigo-600 dark:border-indigo-400";
+                    // Set active icons
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    if (icon) icon.className = "material-symbols-outlined text-indigo-500";
+                } else {
+                    btn.className = "w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-left transition duration-150 group text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40";
+                    const icon = btn.querySelector('.material-symbols-outlined');
+                    if (icon) icon.className = "material-symbols-outlined text-slate-400 group-hover:text-indigo-500 transition-colors";
+                }
+            });
+        }
+
+        // Fetch User profile from backend API
+        async function fetchBackendUserProfile() {
+            try {
+                const response = await fetch('/api/settings');
+                const result = await response.json();
+                if (result.success && result.data) {
+                    const user = result.data;
+                    document.getElementById('fullName').value = user.name || 'Admin User';
+                    document.getElementById('email').value = user.email || 'admin@aitaskmanager.ai';
+                    
+                    // Update layout headers
+                    document.getElementById('header-username').textContent = user.name || 'Admin User';
+                    
+                    // Update Avatar text
+                    const firstLetter = (user.name || 'A').charAt(0).toUpperCase();
+                    document.getElementById('avatar-preview').textContent = firstLetter;
+                    document.getElementById('header-avatar').textContent = firstLetter;
+
+                    // Load other local items
+                    const storedSettings = localStorage.getItem('settings_account');
+                    if (storedSettings) {
+                        const local = JSON.parse(storedSettings);
+                        if (local.jobTitle) document.getElementById('jobTitle').value = local.jobTitle;
+                        if (local.department) document.getElementById('department').value = local.department;
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load backend profile details", err);
+            }
+        }
+
+        // Save account settings to backend API + localStorage
+        async function saveSettings() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const jobTitle = document.getElementById('jobTitle').value.trim();
+            const department = document.getElementById('department').value.trim();
+
+            if (!fullName || !email) {
+                showToastNotification('Full Name and Email are required', 'error');
+                return;
+            }
+
+            try {
+                // Update Backend
+                const response = await fetch('/api/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: fullName, email })
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Update local storage
+                    localStorage.setItem('settings_account', JSON.stringify({
+                        fullName, email, jobTitle, department,
+                        savedAt: new Date().toISOString()
+                    }));
+
+                    // Update headers
+                    document.getElementById('header-username').textContent = fullName;
+                    const firstLetter = fullName.charAt(0).toUpperCase();
+                    document.getElementById('avatar-preview').textContent = firstLetter;
+                    document.getElementById('header-avatar').textContent = firstLetter;
+
+                    showToastNotification('Account settings successfully synced', 'success');
+                } else {
+                    showToastNotification('Failed to update server profile properties', 'error');
+                }
+            } catch (error) {
+                showToastNotification('Failed to connect to backend server configuration', 'error');
+            }
+        }
+
+        // Toggle Switch handler (Custom switches)
+        function toggleSwitch(btn) {
+            const span = btn.querySelector('span');
+            const isActive = btn.classList.contains('bg-indigo-600');
+            
+            if (isActive) {
+                btn.classList.remove('bg-indigo-600');
+                btn.classList.add('bg-slate-200', 'dark:bg-slate-700');
+                span.classList.remove('translate-x-5');
+                span.classList.add('translate-x-0');
+            } else {
+                btn.classList.remove('bg-slate-200', 'dark:bg-slate-700');
+                btn.classList.add('bg-indigo-600');
+                span.classList.remove('translate-x-0');
+                span.classList.add('translate-x-5');
+            }
+            
+            const field = btn.id.replace('notify-', '');
+            showToastNotification(`${field.charAt(0).toUpperCase() + field.slice(1)} alerts updated`, 'success');
+        }
+
+        // Theme Configuration Manager
+        function loadThemeSetting() {
+            const currentTheme = localStorage.getItem('user_theme') || 'light';
+            setThemeMode(currentTheme, false);
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.contains('dark');
+            setThemeMode(isDark ? 'light' : 'dark');
+        }
+
+        function setThemeMode(mode, showNotification = true) {
+            const html = document.documentElement;
+            
+            // System check
+            let resolvedMode = mode;
+            if (mode === 'system') {
+                resolvedMode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            // Apply HTML class
+            if (resolvedMode === 'dark') {
+                html.classList.add('dark');
+                html.classList.remove('light');
+            } else {
+                html.classList.add('light');
+                html.classList.remove('dark');
+            }
+
+            // Store preference
+            localStorage.setItem('user_theme', mode);
+
+            // Update UI selector buttons styling
+            const modes = ['light', 'dark', 'system'];
+            modes.forEach(m => {
+                const btn = document.getElementById(`theme-btn-${m}`);
+                if (btn) {
+                    if (m === mode) {
+                        btn.className = `border-2 border-indigo-600 ${m === 'dark' ? 'bg-slate-900 text-slate-100' : m === 'system' ? 'bg-slate-100 dark:bg-slate-850' : 'bg-white text-slate-800'} p-4 rounded-2xl text-left flex flex-col justify-between h-24 hover:scale-[1.01] transition shadow-sm`;
+                        const icon = btn.querySelector('.material-symbols-outlined');
+                        if (icon) icon.classList.add('text-indigo-600');
+                    } else {
+                        btn.className = `border-2 border-transparent ${m === 'dark' ? 'bg-slate-900 text-slate-100' : m === 'system' ? 'bg-slate-100 dark:bg-slate-850 text-slate-500' : 'bg-white text-slate-800'} p-4 rounded-2xl text-left flex flex-col justify-between h-24 hover:scale-[1.01] transition`;
+                        const icon = btn.querySelector('.material-symbols-outlined');
+                        if (icon) {
+                            icon.classList.remove('text-indigo-600');
+                            icon.classList.add('text-slate-400');
+                        }
+                    }
+                }
+            });
+
+            if (showNotification) {
+                showToastNotification(`Interface theme set to ${mode.toUpperCase()}`, 'success');
+            }
+        }
+
+        // Avatar configuration
+        function setAvatarGradient(gradientClass) {
+            const preview = document.getElementById('avatar-preview');
+            const headerAvatar = document.getElementById('header-avatar');
+            
+            // Remove existing gradients
+            preview.className = preview.className.replace(/from-\S+ to-\S+/, gradientClass);
+            headerAvatar.className = headerAvatar.className.replace(/from-\S+ to-\S+/, gradientClass);
+
+            // Update indicators on buttons
+            const buttons = document.querySelectorAll('#avatar-options button');
+            buttons.forEach(btn => {
+                if (btn.className.includes(gradientClass)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-2', 'dark:ring-offset-slate-900');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2', 'dark:ring-offset-slate-900');
+                }
+            });
+            showToastNotification('Avatar gradient customized', 'success');
+        }
+
+        // Show/hide passwords helper
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        // Password Strength check
+        function checkPasswordStrength(password) {
+            const bar = document.getElementById('strength-bar');
+            const label = document.getElementById('strength-label');
+            
+            if (!password) {
+                bar.className = "h-full w-0 bg-slate-300 transition-all duration-300";
+                label.textContent = "Not Entered";
+                label.className = "font-bold text-slate-400";
+                return;
+            }
+
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password)) score++;
+            if (/[0-9]/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+
+            if (score <= 1) {
+                bar.className = "h-full w-1/4 bg-red-500 transition-all duration-300";
+                label.textContent = "Weak";
+                label.className = "font-bold text-red-500";
+            } else if (score <= 3) {
+                bar.className = "h-full w-2/3 bg-amber-500 transition-all duration-300";
+                label.textContent = "Medium";
+                label.className = "font-bold text-amber-500";
+            } else {
+                bar.className = "h-full w-full bg-emerald-500 transition-all duration-300";
+                label.textContent = "Strong";
+                label.className = "font-bold text-emerald-500";
+            }
+        }
+
+        // Change Password Form Submission
+        function changePassword() {
+            const currentPass = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (!currentPass || !newPass || !confirmPass) {
+                showToastNotification('Please fill out all fields', 'error');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                showToastNotification('Confirm password mismatch', 'error');
+                return;
+            }
+
+            if (newPass.length < 8) {
+                showToastNotification('New password must be at least 8 characters long', 'error');
+                return;
+            }
+
+            showToastNotification('Password successfully modified', 'success');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            checkPasswordStrength('');
+        }
+
+        // Test connection connection simulator (AI section)
+        function testConnection(provider) {
+            const statusEl = document.getElementById(`${provider}-status`);
+            const inputVal = document.getElementById(`${provider}-key`).value.trim();
+
+            if (!inputVal) {
+                showToastNotification(`Please insert an API key for ${provider.toUpperCase()}`, 'warning');
+                return;
+            }
+
+            statusEl.className = "text-xs font-semibold text-amber-500 flex items-center gap-1.5";
+            statusEl.innerHTML = `<span class="material-symbols-outlined animate-spin text-sm">autorenew</span>Connecting...`;
+            statusEl.classList.remove('hidden');
+
+            setTimeout(() => {
+                statusEl.className = "text-xs font-semibold text-emerald-500 flex items-center gap-1.5";
+                statusEl.innerHTML = `<span class="material-symbols-outlined text-sm">check_circle</span>Connected`;
+                showToastNotification(`${provider.toUpperCase()} API validation response verified`, 'success');
+            }, 1500);
+        }
+
+        // Save Preferences Configuration
+        function savePreferences() {
+            const lang = document.getElementById('pref-language').value;
+            const refresh = document.getElementById('pref-refresh').value;
+            const tz = document.getElementById('pref-timezone').value;
+
+            localStorage.setItem('user_preferences', JSON.stringify({ lang, refresh, tz }));
+            showToastNotification('System configurations updated', 'success');
+        }
+
+        // Custom Keys Generator State & UI
+        let localKeys = [
+            { id: 'key_1', name: 'task_manager_default_key', token: 'sk_orch_prod_7df2e1ab8c3498f2b283f', created: 'July 1, 2026', scope: 'Full Access' }
+        ];
+
+        function renderKeysList() {
+            const wrapper = document.getElementById('api-keys-list');
+            if (!wrapper) return;
+
+            if (localKeys.length === 0) {
+                wrapper.innerHTML = `<div class="p-6 text-center text-slate-400 border border-dashed border-border-light dark:border-border-dark rounded-2xl">
+                    <span class="material-symbols-outlined text-3xl mb-2 text-slate-300">vpn_key</span>
+                    <p class="text-xs">No active API keys found. Click generate to create one.</p>
+                </div>`;
+                return;
+            }
+
+            wrapper.innerHTML = localKeys.map(k => {
+                const hiddenToken = k.token.substring(0, 8) + '••••' + k.token.substring(k.token.length - 5);
+                return `
+                <div class="bg-slate-50 dark:bg-slate-900/40 border border-border-light dark:border-border-dark p-4 rounded-xl flex items-center justify-between hover:border-slate-350 dark:hover:border-slate-800 transition">
+                    <div>
+                        <p class="font-outfit font-bold text-sm text-slate-800 dark:text-slate-200">${k.name}</p>
+                        <div class="flex items-center gap-3 mt-1">
+                            <code class="text-xs font-mono text-indigo-500 dark:text-indigo-400 bg-indigo-500/5 px-2 py-0.5 rounded">${hiddenToken}</code>
+                            <span class="h-1 w-1 rounded-full bg-slate-350"></span>
+                            <p class="text-[11px] text-slate-450 dark:text-slate-400">Created: ${k.created}</p>
+                            <span class="h-1 w-1 rounded-full bg-slate-350"></span>
+                            <span class="text-[10px] uppercase font-bold tracking-wider ${k.scope === 'Full Access' ? 'text-emerald-500 bg-emerald-500/10' : 'text-blue-500 bg-blue-500/10'} px-1.5 py-0.5 rounded">${k.scope}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="p-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg text-slate-500" onclick="copyKeyText('${k.token}', this)" title="Copy Key">
+                            <span class="material-symbols-outlined text-lg">content_copy</span>
+                        </button>
+                        <button class="p-2 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-lg text-red-500" onclick="revokeKeyItem('${k.id}')" title="Revoke Key">
+                            <span class="material-symbols-outlined text-lg">delete</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openCreateKeyModal() {
+            document.getElementById('modal-key-name').value = '';
+            document.getElementById('modal-key-name').classList.remove('hidden');
+            document.getElementById('modal-key-scope').classList.remove('hidden');
+            document.getElementById('generated-key-container').classList.add('hidden');
+            document.getElementById('modal-actions-wrapper').classList.remove('hidden');
+            document.getElementById('modal-key-generate').classList.remove('hidden');
+        }
+
+        function closeCreateKeyModal() {
+            document.getElementById('modal-key-generate').classList.add('hidden');
+            renderKeysList();
+        }
+
+        let pendingGeneratedKey = '';
+
+        function generateKeySubmit() {
+            const name = document.getElementById('modal-key-name').value.trim();
+            const scope = document.getElementById('modal-key-scope').value;
+
+            if (!name) {
+                showToastNotification('Please assign a name to the key', 'warning');
+                return;
+            }
+
+            const randToken = 'sk_orch_' + Array.from({length: 32}, () => Math.floor(Math.random()*16).toString(16)).join('');
+            pendingGeneratedKey = randToken;
+
+            // Add to list
+            const pad = (num) => String(num).padStart(2, '0');
+            const now = new Date();
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const createdString = `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+            localKeys.push({
+                id: 'key_' + (localKeys.length + 1),
+                name,
+                token: randToken,
+                created: createdString,
+                scope
+            });
+
+            // Display key to user
+            document.getElementById('generated-key-text').textContent = randToken;
+            document.getElementById('generated-key-container').classList.remove('hidden');
+            document.getElementById('modal-actions-wrapper').classList.add('hidden');
+        }
+
+        function copyGeneratedKey() {
+            navigator.clipboard.writeText(pendingGeneratedKey);
+            showToastNotification('Generated secret API key copied to clipboard', 'success');
+        }
+
+        function copyKeyText(text, btn) {
+            navigator.clipboard.writeText(text);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            icon.textContent = 'check';
+            icon.classList.add('text-emerald-500');
+            
+            showToastNotification('Key copied to clipboard', 'success');
+
+            setTimeout(() => {
+                icon.textContent = 'content_copy';
+                icon.classList.remove('text-emerald-500');
+            }, 1500);
+        }
+
+        function revokeKeyItem(id) {
+            if (confirm('Are you sure you want to revoke this API key? External systems using it will immediately fail.')) {
+                localKeys = localKeys.filter(k => k.id !== id);
+                renderKeysList();
+                showToastNotification('API key revoked successfully', 'success');
+            }
+        }
+
+        // Danger Zone: Reset
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all dashboard settings to defaults? This will erase local cache configurations.')) {
+                localStorage.removeItem('settings_account');
+                localStorage.removeItem('user_theme');
+                localStorage.removeItem('user_preferences');
+                
+                showToastNotification('Configurations reset to factory defaults', 'success');
+                setTimeout(() => window.location.reload(), 1500);
+            }
+        }
+
+        // Danger Zone: Delete
+        function deleteAccount() {
+            if (confirm('This will permanently delete this admin workspace profile. Are you absolutely sure?')) {
+                if (confirm('This action is irreversible. Press OK to proceed with demolition.')) {
+                    showToastNotification('Profile deletion sequence initiated...', 'warning');
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 2000);
+                }
+            }
+        }
+
+        // Modern slide-in Toast Notification helper
+        function showToastNotification(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium glass-panel pointer-events-auto transition-all duration-300 translate-y-8 opacity-0 max-w-sm ${
+                type === 'success' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
+                type === 'error' ? 'bg-red-500/10 text-red-500 border-red-500/20' :
+                type === 'warning' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' :
+                'bg-indigo-500/10 text-indigo-500 border-indigo-500/20'
+            }`;
+
+            const iconMap = {
+                'success': 'check_circle',
+                'error': 'error',
+                'warning': 'warning',
+                'info': 'info'
+            };
+
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-lg">${iconMap[type] || 'info'}</span>
+                <span class="flex-grow">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-8', 'opacity-0');
+            }, 10);
+
+            // Remove animation + node
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-8px]');
+                setTimeout(() => toast.remove(), 3000);
+            }, 3000);
+        }
+
+        // Logout
+        function logout() {
+            fetch('/api/auth/logout', { method: 'POST' })
+                .then(() => {
+                    window.location.href = '/login';
+                });
+        }
+    </script>
+</body>
+</html>

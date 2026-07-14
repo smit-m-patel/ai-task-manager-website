@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Task Manager - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "status-success": "#10B981",
+                "status-warning": "#F59E0B",
+                "status-error": "#EF4444",
+                "status-pending": "#6366F1",
+                "primary": "#4F46E5",
+                "primary-hover": "#4338CA",
+                "primary-container": "#EEF2F6",
+                "primary-container-dark": "#1E293B",
+                "surface": "#F8FAFC",
+                "surface-dark": "#0B0F19",
+                "card-light": "#FFFFFF",
+                "card-dark": "#131B2E",
+                "on-surface": "#0F172A",
+                "on-surface-dark": "#F1F5F9",
+                "border-light": "#E2E8F0",
+                "border-dark": "#1E293B"
+              },
+              "fontFamily": {
+                "sans": ["Inter", "sans-serif"],
+                "outfit": ["Outfit", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface dark:bg-surface-dark text-on-surface dark:text-on-surface-dark min-h-screen transition-colors duration-300 flex font-sans">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-[260px] bg-slate-900 dark:bg-slate-950 flex flex-col p-5 z-50 text-slate-300 border-r border-slate-800">
+        <div class="mb-8 px-2 flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <span class="material-symbols-outlined text-white text-xl">hub</span>
+            </div>
+            <div>
+                <h1 class="font-outfit font-bold text-white tracking-wide text-lg">AI Task Manager</h1>
+                <p class="font-mono text-[10px] text-slate-500 tracking-wider uppercase">v1.2.4-stable</p>
+            </div>
+        </div>
+        <nav class="flex-grow space-y-1.5">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 transition duration-200 font-medium" href="/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/tasks">
+                <span class="material-symbols-outlined">list_alt</span>
+                <span>Tasks</span>
+            </a>
+
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 font-medium" href="/settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-slate-800 pt-4">
+            <a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/60 transition duration-200 rounded-xl font-medium" href="#" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ml-[260px] flex-grow min-h-screen flex flex-col">
+        <!-- Top Navigation -->
+        <header class="h-16 bg-white/70 dark:bg-slate-900/70 border-b border-border-light dark:border-border-dark flex items-center justify-between px-8 sticky top-0 z-40 glass-panel">
+            <div class="flex items-center gap-6">
+                <h2 class="font-outfit font-bold text-xl text-slate-800 dark:text-slate-100">Dashboard</h2>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                    <input id="searchInput" class="bg-slate-100 dark:bg-slate-800/60 border-none rounded-xl pl-10 pr-4 py-1.5 font-sans text-sm w-64 focus:ring-2 focus:ring-indigo-500 focus:outline-none dark:text-slate-200 placeholder-slate-400" placeholder="Search tasks..." type="text"/>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="deployTask()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium text-sm transition shadow-sm flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    Deploy Task
+                </button>
+                <button onclick="toggleTheme()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition text-slate-500 dark:text-slate-400" title="Toggle Theme">
+                    <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+                    <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow p-8">
+            <div class="max-w-6xl mx-auto space-y-8 fade-in">
+                
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white dark:bg-card-dark rounded-2xl p-6 border border-border-light dark:border-border-dark flex flex-col justify-between shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-slate-400 dark:text-slate-500 text-xs font-semibold uppercase tracking-wider">Total Tasks</p>
+                                <p class="text-3xl font-bold font-outfit text-slate-800 dark:text-slate-100 mt-2 animate-pulse" id="totalTasks">-</p>
+                            </div>
+                            <span class="material-symbols-outlined text-indigo-500 text-3xl bg-indigo-500/10 p-2 rounded-xl">task_alt</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4">Registered in database</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-card-dark rounded-2xl p-6 border border-border-light dark:border-border-dark flex flex-col justify-between shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-slate-400 dark:text-slate-500 text-xs font-semibold uppercase tracking-wider">Uptime / Health</p>
+                                <p class="text-3xl font-bold font-outfit text-slate-800 dark:text-slate-100 mt-2" id="successRate">-</p>
+                            </div>
+                            <span class="material-symbols-outlined text-emerald-500 text-3xl bg-emerald-500/10 p-2 rounded-xl">check_circle</span>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1 mt-4 overflow-hidden">
+                            <div class="bg-emerald-500 h-1 rounded-full" id="healthBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-card-dark rounded-2xl p-6 border border-border-light dark:border-border-dark flex flex-col justify-between shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-slate-400 dark:text-slate-500 text-xs font-semibold uppercase tracking-wider">Pending in Queue</p>
+                                <p class="text-3xl font-bold font-outfit text-slate-800 dark:text-slate-100 mt-2" id="pendingTasks">-</p>
+                            </div>
+                            <span class="material-symbols-outlined text-amber-500 text-3xl bg-amber-500/10 p-2 rounded-xl">schedule</span>
+                        </div>
+                        <p class="text-xs text-amber-500 mt-4 flex items-center gap-1">
+                            <span class="relative flex h-1.5 w-1.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500"></span>
+                            </span>
+                            Waiting execution
+                        </p>
+                    </div>
+
+                    <div class="bg-white dark:bg-card-dark rounded-2xl p-6 border border-border-light dark:border-border-dark flex flex-col justify-between shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-slate-400 dark:text-slate-500 text-xs font-semibold uppercase tracking-wider">Failed Tasks</p>
+                                <p class="text-3xl font-bold font-outfit text-slate-800 dark:text-slate-100 mt-2" id="failedTasks">-</p>
+                            </div>
+                            <span class="material-symbols-outlined text-rose-500 text-3xl bg-rose-500/10 p-2 rounded-xl">error</span>
+                        </div>
+                        <p class="text-xs text-rose-500 mt-4">Needs developer review</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & System Health -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Recent Activity Table -->
+                    <div class="lg:col-span-3 bg-white dark:bg-card-dark rounded-2xl border border-border-light dark:border-border-dark p-8 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-outfit font-bold text-lg text-slate-800 dark:text-slate-100">Recent Activity</h3>
+                                <a href="/tasks" class="text-indigo-500 dark:text-indigo-400 font-semibold text-xs hover:underline flex items-center gap-1">
+                                    <span>View All Tasks</span>
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                </a>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left">
+                                    <thead>
+                                        <tr class="text-slate-400 dark:text-slate-500 font-semibold text-xs border-b border-slate-100 dark:border-slate-800/80">
+                                            <th class="py-3">Task ID</th>
+                                            <th class="py-3">Task Name</th>
+                                            <th class="py-3">Operation</th>
+                                            <th class="py-3">Status</th>
+                                            <th class="py-3 text-right">Progress</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="activityTableBody">
+                                        <!-- Real task rows will load dynamically here -->
+                                        <tr>
+                                            <td colspan="5" class="py-6 text-center text-slate-400 dark:text-slate-500 italic text-sm">Querying active task states...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Health Checklist Removed -->
+                </div>
+
+                <!-- Cluster Load & Bottom Banner Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-3 bg-gradient-to-br from-indigo-500 to-indigo-850 dark:from-indigo-600 dark:to-slate-900 text-white rounded-2xl p-8 shadow-md border border-indigo-600/10 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold font-outfit mb-2">Automated Orchestration Active</h3>
+                            <p class="text-sm opacity-90 leading-relaxed">System is currently running. Background worker is actively polling simulated task queues and updating logs directly onto client panels.</p>
+                        </div>
+                        <div class="flex gap-4 flex-wrap mt-6">
+                            <a href="/tasks" class="px-6 py-2.5 bg-white text-indigo-600 rounded-xl font-semibold hover:bg-slate-100 transition text-sm shadow-sm">View Tasks Monitor</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Deploy Task Modal -->
+    <div id="deployModal" class="fixed inset-0 bg-slate-900/60 dark:bg-black/70 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-white dark:bg-card-dark rounded-2xl shadow-xl max-w-md w-full p-8 border border-border-light dark:border-border-dark fade-in">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-outfit font-bold text-xl text-slate-800 dark:text-slate-100">Deploy New Task</h3>
+                <button class="material-symbols-outlined text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" onclick="closeDeployModal()">close</button>
+            </div>
+            
+            <form id="deployTaskForm" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Task Name</label>
+                    <input id="taskNameInput" type="text" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none dark:text-slate-200 placeholder-slate-400 text-sm" placeholder="e.g. Ingest Log Payload" required/>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Operation Type</label>
+                    <select id="operationType" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none dark:text-slate-200 text-sm">
+                        <option value="Uppercase">Uppercase</option>
+                        <option value="Lowercase">Lowercase</option>
+                        <option value="Reverse String">Reverse String</option>
+                        <option value="Word Count">Word Count</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Input String Payload</label>
+                    <textarea id="taskDescInput" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none dark:text-slate-200 placeholder-slate-400 text-sm" rows="3" placeholder="Enter string content to process..." required></textarea>
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button type="button" onclick="closeDeployModal()" class="flex-1 px-5 py-2.5 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition text-sm font-medium">Cancel</button>
+                    <button type="submit" class="flex-1 px-5 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition text-sm font-medium shadow-sm">Deploy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Check authentication status
+        checkAuth();
+        
+        // Initial dashboard metrics loading
+        loadDashboard();
+        setInterval(loadDashboard, 4000);
+
+        function deployTask() {
+            document.getElementById('deployModal').classList.remove('hidden');
+            document.getElementById('deployModal').classList.add('flex');
+            document.getElementById('taskNameInput').focus();
+        }
+
+        function closeDeployModal() {
+            document.getElementById('deployModal').classList.add('hidden');
+            document.getElementById('deployModal').classList.remove('flex');
+            document.getElementById('deployTaskForm').reset();
+        }
+
+        document.getElementById('deployTaskForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const taskName = document.getElementById('taskNameInput').value.trim();
+            const description = document.getElementById('taskDescInput').value.trim();
+            const operationType = document.getElementById('operationType').value;
+            
+            try {
+                const result = await apiCall('/api/tasks', 'POST', {
+                    name: taskName,
+                    description: description,
+                    operationType: operationType
+                });
+                
+                if (result && result.success) {
+                    showNotification('Task deployed successfully!', 'success');
+                    closeDeployModal();
+                    loadDashboard();
+                } else {
+                    showNotification('Failed to deploy task', 'error');
+                }
+            } catch (error) {
+                console.error('Deploy error:', error);
+                showNotification('Error deploying task', 'error');
+            }
+        });
+
+        async function loadDashboard() {
+            try {
+                // Fetch stats metrics
+                const stats = await apiCall('/api/dashboard/stats', 'GET');
+                if (stats && stats.data) {
+                    document.getElementById('totalTasks').textContent = stats.data.totalTasks;
+                    document.getElementById('successRate').textContent = stats.data.systemHealth + '%';
+                    document.getElementById('healthBar').style.width = stats.data.systemHealth + '%';
+                    document.getElementById('pendingTasks').textContent = stats.data.queuedTasks;
+                    document.getElementById('failedTasks').textContent = stats.data.failedTasks;
+
+                    // Dynamically update MongoDB status badge
+                    const mongoBadge = document.getElementById('mongoStatusBadge');
+                    if (mongoBadge) {
+                        if (stats.useMongo) {
+                            mongoBadge.textContent = 'CONNECTED';
+                            mongoBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20';
+                        } else {
+                            mongoBadge.textContent = 'FALLBACK';
+                            mongoBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20';
+                        }
+                    }
+
+                    // Dynamically update Redis status badge
+                    const redisBadge = document.getElementById('redisStatusBadge');
+                    if (redisBadge) {
+                        if (stats.useRedis) {
+                            redisBadge.textContent = 'CONNECTED';
+                            redisBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20';
+                        } else {
+                            redisBadge.textContent = 'FALLBACK';
+                            redisBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20';
+                        }
+                    }
+                }
+
+                // Check environment config stats for indicators
+                // Since this runs in mock mode when DB/Redis is down, we toggle the indicators dynamically
+                const tasksList = await apiCall('/api/tasks', 'GET');
+                if (tasksList && tasksList.success) {
+                    // Update connection badges based on real server connection flags
+                    // We check if it is mock mode by querying if Mongoose fallback is used
+                    // In real mode, useMongo is true. In mock mode, server appends a flag or connections show active
+                    const tableBody = document.getElementById('activityTableBody');
+                    const recentTasks = tasksList.data.slice(0, 5); // top 5
+                    
+                    if (recentTasks.length === 0) {
+                        tableBody.innerHTML = `
+                            <tr>
+                                <td colspan="5" class="py-6 text-center text-slate-400 dark:text-slate-500 italic text-sm">No tasks registered yet. Create one!</td>
+                            </tr>
+                        `;
+                    } else {
+                        tableBody.innerHTML = recentTasks.map(task => {
+                            const status = task.status;
+                            let statusBadge = '';
+                            if (status === 'completed' || status === 'success') {
+                                statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded text-xs font-semibold"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>Success</span>';
+                            } else if (status === 'running') {
+                                statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded text-xs font-semibold animate-pulse"><span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>Running</span>';
+                            } else if (status === 'failed') {
+                                statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-rose-500/10 text-rose-500 border border-rose-500/20 rounded text-xs font-semibold"><span class="w-1.5 h-1.5 bg-rose-500 rounded-full"></span>Failed</span>';
+                            } else {
+                                statusBadge = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 rounded text-xs font-semibold"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>Pending</span>';
+                            }
+
+                            return `
+                                <tr class="border-b border-slate-100 dark:border-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-850/50 transition-colors">
+                                    <td class="py-3 font-mono text-xs text-slate-400 dark:text-slate-500">${task.id || 'NEW'}</td>
+                                    <td class="py-3 font-semibold text-slate-800 dark:text-slate-200">${task.name}</td>
+                                    <td class="py-3 text-slate-500 dark:text-slate-400 text-xs">${task.operationType || 'Uppercase'}</td>
+                                    <td class="py-3">${statusBadge}</td>
+                                    <td class="py-3 text-right font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">${task.progress}%</td>
+                                </tr>
+                            `;
+                        }).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to update dashboard activity:', error);
+            }
+        }
+
+        // Search in recent activities table
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const rows = document.querySelectorAll('#activityTableBody tr');
+                
+                rows.forEach(row => {
+                    const taskId = row.cells[0]?.textContent.toLowerCase() || '';
+                    const taskName = row.cells[1]?.textContent.toLowerCase() || '';
+                    
+                    const matches = taskId.includes(searchTerm) || taskName.includes(searchTerm);
+                    row.style.display = matches || searchTerm === '' ? '' : 'none';
+                });
+            });
+        }
+
+        function logout() {
+            fetch('/api/auth/logout', { method: 'POST' }).then(() => {
+                localStorage.removeItem('jwt_token');
+                window.location.href = '/login';
+            });
+        }
+    </script>
+</body>
+</html>

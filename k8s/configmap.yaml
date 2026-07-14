@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orchestrator-config
+  namespace: orchestrator-ai
+data:
+  MONGODB_URI: "mongodb://mongodb-service.orchestrator-ai.svc.cluster.local:27017/orchestrator"
+  REDIS_URI: "redis://redis-service.orchestrator-ai.svc.cluster.local:6379"
+  QUEUE_NAME: "tasks_queue"
+  PORT: "3000"
+  NODE_ENV: "production"

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Task Manager - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "status-success": "#07972B",
+                "status-warning": "#F59E0B",
+                "status-error": "#DC2626",
+                "status-pending": "#6366F1",
+                "primary": "#002b58",
+                "primary-container": "#0f417a",
+                "surface": "#f8f9fb",
+                "on-surface": "#191c1e",
+                "on-surface-variant": "#434750",
+                "outline-variant": "#c3c6d1",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f2f4f6",
+                "secondary-fixed": "#d5e3fc",
+                "on-primary-container": "#87afee",
+                "secondary-fixed-dim": "#b9c7df"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "full": "9999px"
+              },
+              "fontFamily": {
+                "body-md": ["Inter"],
+                "label-md": ["JetBrains Mono"],
+                "headline-sm": ["Inter"],
+                "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-md": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .stat-card { @apply bg-surface-container-lowest border border-outline-variant rounded-lg p-6; }
+        .sidebar-active { background-color: #0f417a; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-[260px] bg-primary flex flex-col p-4 z-50">
+        <div class="mb-8 px-2">
+            <h1 class="font-headline-sm font-bold text-surface-container-lowest">AI Task Manager</h1>
+            <p class="font-label-md text-secondary-fixed-dim opacity-70 text-xs">v1.2.4-stable</p>
+        </div>
+        <nav class="flex-grow space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-body-md" href="/dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-surface-container-lowest hover:bg-primary-container/50 transition-colors font-body-md" href="/tasks">
+                <span class="material-symbols-outlined">list_alt</span>
+                <span>Tasks</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-surface-container-lowest hover:bg-primary-container/50 transition-colors font-body-md" href="/settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-primary-container pt-4">
+            <a class="flex items-center gap-3 px-4 py-3 text-secondary-fixed-dim hover:text-surface-container-lowest hover:bg-primary-container/50 transition-colors rounded-lg font-body-md" href="#" onclick="logout()">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ml-[260px] min-h-screen flex flex-col">
+        <!-- Top Navigation -->
+        <header class="h-16 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-6 sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <h2 class="font-headline-sm text-primary">System Health</h2>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                    <input class="bg-surface border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 font-body-md w-64 focus:ring-2 focus:ring-primary focus:outline-none" placeholder="Search tasks..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-2">notifications</button>
+                <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-2">help_outline</button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 p-6">
+            <div class="max-w-6xl">
+                <!-- Header -->
+                <div class="mb-8">
+                    <h3 class="font-headline-md mb-1">Dashboard Overview</h3>
+                    <p class="text-on-surface-variant">Monitor system health and task processing in real-time</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <div class="stat-card">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-label-md text-on-surface-variant">TOTAL TASKS</h4>
+                            <span class="material-symbols-outlined text-primary">list_alt</span>
+                        </div>
+                        <p class="font-headline-md text-2xl" id="totalTasks">0</p>
+                        <p class="text-on-surface-variant text-xs mt-2">All time</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-label-md text-on-surface-variant">ACTIVE TASKS</h4>
+                            <span class="material-symbols-outlined text-status-warning">play_circle</span>
+                        </div>
+                        <p class="font-headline-md text-2xl text-status-warning" id="activeTasks">0</p>
+                        <p class="text-on-surface-variant text-xs mt-2">Currently running</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-label-md text-on-surface-variant">COMPLETED</h4>
+                            <span class="material-symbols-outlined text-status-success">check_circle</span>
+                        </div>
+                        <p class="font-headline-md text-2xl text-status-success" id="completedTasks">0</p>
+                        <p class="text-on-surface-variant text-xs mt-2">Success rate</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-label-md text-on-surface-variant">SYSTEM HEALTH</h4>
+                            <span class="material-symbols-outlined text-status-success">favorite</span>
+                        </div>
+                        <p class="font-headline-md text-2xl text-status-success" id="systemHealth">98%</p>
+                        <p class="text-on-surface-variant text-xs mt-2">Uptime 99.9%</p>
+                    </div>
+                </div>
+
+                <!-- Tasks List -->
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+                    <div class="px-6 py-4 border-b border-outline-variant">
+                        <h3 class="font-headline-sm">Recent Tasks</h3>
+                    </div>
+                    <div id="tasksList" class="divide-y divide-outline-variant">
+                        <!-- Tasks will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/dashboard/stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('totalTasks').textContent = data.data.totalTasks;
+                    document.getElementById('activeTasks').textContent = data.data.activeTasks;
+                    document.getElementById('completedTasks').textContent = data.data.completedTasks;
+                    document.getElementById('systemHealth').textContent = data.data.systemHealth + '%';
+                }
+
+                // Load tasks
+                const tasksResponse = await fetch('/api/tasks');
+                const tasksData = await tasksResponse.json();
+
+                if (tasksData.success) {
+                    const tasksList = document.getElementById('tasksList');
+                    tasksList.innerHTML = tasksData.data.map(task => `
+                        <div class="px-6 py-4 hover:bg-surface-container-low transition-colors cursor-pointer">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h4 class="font-label-md text-primary">${task.id}</h4>
+                                    <p class="font-body-md text-on-surface font-semibold">${task.name}</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                                    task.status === 'completed' ? 'bg-status-success/20 text-status-success' :
+                                    task.status === 'running' ? 'bg-status-warning/20 text-status-warning' :
+                                    task.status === 'failed' ? 'bg-status-error/20 text-status-error' :
+                                    'bg-status-pending/20 text-status-pending'
+                                }">${task.status.toUpperCase()}</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="flex-1 bg-surface-container-low rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: ${task.progress}%"></div>
+                                </div>
+                                <span class="text-on-surface-variant text-xs">${task.progress}%</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard:', error);
+            }
+        }
+
+        function logout() {
+            fetch('/api/auth/logout', { method: 'POST' }).then(() => {
+                window.location.href = '/login';
+            });
+        }
+
+        // Load on page load
+        loadDashboard();
+        // Refresh every 5 seconds
+        setInterval(loadDashboard, 5000);
+    </script>
+</body>
+</html>

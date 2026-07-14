@@ -1,0 +1,60 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Proxy API calls to the serverless Express function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+# Proxy dynamic page routes to the serverless Express function
+[[redirects]]
+  from = "/login"
+  to = "/.netlify/functions/api/login"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/.netlify/functions/api/register"
+  status = 200
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/.netlify/functions/api/dashboard"
+  status = 200
+
+[[redirects]]
+  from = "/tasks"
+  to = "/.netlify/functions/api/tasks"
+  status = 200
+
+[[redirects]]
+  from = "/task/*"
+  to = "/.netlify/functions/api/task/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/logs"
+  to = "/.netlify/functions/api/logs"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/.netlify/functions/api/settings"
+  status = 200
+
+[[redirects]]
+  from = "/monitoring"
+  to = "/.netlify/functions/api/monitoring"
+  status = 200
+
+[[redirects]]
+  from = "/profile"
+  to = "/.netlify/functions/api/profile"
+  status = 200
+
+[[redirects]]
+  from = "/docs"
+  to = "/.netlify/functions/api/docs"
+  status = 200

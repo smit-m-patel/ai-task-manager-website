@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AI Task Manager - Developer Profile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-64 bg-blue-900 text-white flex flex-col shadow-lg">
+        <div class="p-6 border-b border-blue-800">
+            <h1 class="text-2xl font-bold">AI Task Manager</h1>
+            <p class="text-xs text-blue-300 mt-1">v1.2.5-enterprise</p>
+        </div>
+        <nav class="flex-grow p-4 space-y-1 overflow-y-auto">
+            <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="/tasks" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">task_alt</span>
+                <span class="font-medium">Task Orchestration</span>
+            </a>
+            <a href="/monitoring" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">monitor_heart</span>
+                <span class="font-medium">Monitoring</span>
+            </a>
+            <a href="/settings" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-blue-800 space-y-1">
+            <a href="/profile" class="flex items-center gap-3 px-4 py-3 bg-blue-700 rounded-lg text-white text-sm">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span>Developer Profile</span>
+            </a>
+            <a href="/docs" class="flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-blue-800 rounded-lg transition text-sm">
+                <span class="material-symbols-outlined">description</span>
+                <span>Documentation</span>
+            </a>
+            <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 text-blue-100 hover:bg-red-700 rounded-lg transition text-sm">
+                <span class="material-symbols-outlined">logout</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ml-64">
+        <!-- Top Bar -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+            <div class="flex items-center justify-between h-16 px-8">
+                <h2 class="text-2xl font-bold text-slate-900">Developer Profile</h2>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-8">
+            <div class="max-w-2xl">
+                <div class="bg-white rounded-lg border border-slate-200 p-8 mb-6">
+                    <div class="flex items-center gap-6 mb-8">
+                        <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-4xl">
+                            <span class="material-symbols-outlined text-5xl">account_circle</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold" id="profileName">Admin User</h3>
+                            <p class="text-slate-600" id="profileEmail">admin@aitaskmanager.ai</p>
+                            <p class="text-sm text-blue-600 font-medium mt-2">System Administrator</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-sm text-slate-600 mb-1">Total Tasks Created</p>
+                            <p class="text-3xl font-bold">1,284</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-600 mb-1">Success Rate</p>
+                            <p class="text-3xl font-bold">98.2%</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-600 mb-1">Member Since</p>
+                            <p class="text-sm font-medium">January 15, 2026</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-600 mb-1">Last Active</p>
+                            <p class="text-sm font-medium">Today at 14:32 UTC</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-6">
+
+                    <h4 class="font-bold mb-4">Quick Stats</h4>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-green-600">152</p>
+                            <p class="text-xs text-slate-600 mt-1">Completed This Week</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-blue-600">42</p>
+                            <p class="text-xs text-slate-600 mt-1">In Progress</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <p class="text-2xl font-bold text-red-600">2</p>
+                            <p class="text-xs text-slate-600 mt-1">Failed (24h)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg border border-slate-200 p-8">
+                    <h4 class="font-bold mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined">security</span>
+                        <span>API Credentials</span>
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-lg flex items-center justify-between">
+                            <div>
+                                <p class="font-mono text-sm">API Key: task_manager_key_001</p>
+                                <p class="text-xs text-slate-500 mt-1">Created: January 15, 2026</p>
+                            </div>
+                            <button class="text-slate-400 hover:text-slate-600">
+                                <span class="material-symbols-outlined">content_copy</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="mt-6 px-4 py-2 border border-slate-300 text-slate-900 rounded-lg hover:bg-slate-50 text-sm font-medium">Generate New Key</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 border-t border-slate-200 mt-12 py-6 px-8 text-center text-sm text-slate-600">
+            <p>© 2024 AI Task Manager. Professional Enterprise Tier.</p>
+        </footer>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        checkAuth();
+        loadProfile();
+
+        async function loadProfile() {
+            try {
+                // Load user profile data
+                document.getElementById('profileName').textContent = 'Developer Profile';
+                document.getElementById('profileEmail').textContent = 'admin@aitaskmanager.ai';
+            } catch (error) {
+                console.error('Failed to load profile:', error);
+            }
+        }
+
+        function logout() {
+            fetch('/api/auth/logout', { method: 'POST' })
+                .then(() => window.location.href = '/login');
+        }
+    </script>
+</body>
+</html>
